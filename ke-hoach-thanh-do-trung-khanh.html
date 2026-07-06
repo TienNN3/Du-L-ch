@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kế Hoạch Du Lịch Thành Đô - Trùng Khánh | 28/08 - 01/09/2026</title>
+<title>Kế Hoạch Du Lịch Thành Đô - Trùng Khánh | 29/08 - 01/09/2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -14,9 +14,9 @@
   --ink:#2b2724;
   --muted:#7a716a;
   --line:#ece6df;
-  --cd:#d2372f;        /* Thành Đô: đỏ ớt Tứ Xuyên */
+  --cd:#d2372f;        /* Thanh Do: do ot Tu Xuyen */
   --cd-soft:#fdeeec;
-  --cq:#2f5d8a;        /* Trùng Khánh: xanh sương núi */
+  --cq:#2f5d8a;        /* Trung Khanh: xanh suong nui */
   --cq-soft:#eaf1f8;
   --gold:#c99036;
   --gold-soft:#fbf3e3;
@@ -46,6 +46,13 @@ h1,h2,h3{font-family:'Lora',serif}
 .stat i{font-size:19px;color:var(--gold)}
 .stat b{display:block;font-size:15px}
 .stat span{font-size:12.5px;color:var(--muted)}
+
+/* ---------- HERO GALLERY ---------- */
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:34px}
+.gimg{position:relative;border-radius:var(--r);overflow:hidden;height:230px;box-shadow:var(--shadow);background:linear-gradient(135deg,#d2372f,#2f5d8a)}
+.gimg img{width:100%;height:100%;object-fit:cover;display:block}
+.gimg .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 9px;font-size:11.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.gimg.fail::before{content:"\f030";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;color:rgba(255,255,255,.85)}
 
 /* ---------- SECTION ---------- */
 section{padding:52px 0}
@@ -112,7 +119,9 @@ section{padding:52px 0}
 /* ---------- FOOD ---------- */
 .food{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .dish{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
-.dish .ph{height:130px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff}
+.dish .ph{height:150px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;position:relative;overflow:hidden}
+.dish .ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.dish .ph .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 6px;font-size:10.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55));z-index:2}
 .dish .body{padding:18px 20px}
 .dish h4{font-size:15.5px;margin-bottom:5px;font-family:'Lora',serif}
 .dish p{font-size:13.5px;color:var(--muted)}
@@ -122,6 +131,11 @@ section{padding:52px 0}
 
 /* ---------- TIMELINE ---------- */
 .day{margin-bottom:34px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.day-photo{position:relative;height:250px;overflow:hidden;background:linear-gradient(135deg,#c99036,#d2372f)}
+.day.cq .day-photo{background:linear-gradient(135deg,#2f5d8a,#1e3d5e)}
+.day-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.day-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 22px 10px;font-size:11.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.day-photo.fail::before{content:"\f030";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:42px;color:rgba(255,255,255,.85)}
 .day-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:20px 26px;border-bottom:1px solid var(--line)}
 .day-head .dnum{font-family:'Lora',serif;font-weight:700;font-size:13px;letter-spacing:.1em;padding:6px 14px;border-radius:99px}
 .day.cd .dnum{background:var(--cd-soft);color:var(--cd)}
@@ -153,8 +167,11 @@ footer b{color:var(--ink)}
 
 @media(max-width:760px){
   .split,.grid2,.grid3,.food{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .gallery .gimg:first-child{grid-column:1/-1}
   .tl-item{grid-template-columns:70px 18px 1fr}
   .day-head .date{margin-left:0;width:100%}
+  .day-photo{height:190px}
 }
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -166,12 +183,17 @@ footer b{color:var(--ink)}
   <div class="wrap">
     <div class="eyebrow"><i class="fa-solid fa-passport"></i> Trung Quốc &middot; Lần đầu &middot; Đi 2 người</div>
     <h1>Hành trình kép <span class="cd">Thành Đô</span> &amp; <span class="cq">Trùng Khánh</span></h1>
-    <p class="sub">5 ngày 4 đêm khám phá hai thành phố nổi bật nhất Tây Nam Trung Quốc: một bên chill và đậm chất di sản, một bên là "thành phố 8D" leo dốc, đèn neon và lẩu cay xé lưỡi. Bay thẳng từ Sài Gòn, ngân sách khoảng 22-23 triệu mỗi người.</p>
+    <p class="sub">4 ngày 3 đêm khám phá hai thành phố nổi bật nhất Tây Nam Trung Quốc: một bên chill và đậm chất di sản, một bên là "thành phố 8D" leo dốc, đèn neon và lẩu cay xé lưỡi. Bay thẳng từ Sài Gòn, ngân sách khoảng 20-21 triệu mỗi người.</p>
     <div class="hero-stats">
-      <div class="stat"><i class="fa-solid fa-calendar-days"></i><div><b>28/08 - 01/09/2026</b><span>Thứ Sáu đến Thứ Ba, 5N4Đ</span></div></div>
-      <div class="stat"><i class="fa-solid fa-wallet"></i><div><b>~22-23 triệu / người</b><span>Vé máy bay chiếm ~40%</span></div></div>
+      <div class="stat"><i class="fa-solid fa-calendar-days"></i><div><b>29/08 - 01/09/2026</b><span>Thứ Bảy đến Thứ Ba, 4N3Đ</span></div></div>
+      <div class="stat"><i class="fa-solid fa-wallet"></i><div><b>~20-21 triệu / người</b><span>Vé máy bay chiếm ~44%</span></div></div>
       <div class="stat"><i class="fa-solid fa-plane"></i><div><b>Bay thẳng 2 chiều</b><span>Đến Thành Đô, về từ Trùng Khánh</span></div></div>
       <div class="stat"><i class="fa-solid fa-train"></i><div><b>Tàu cao tốc 350 km/h</b><span>Nối 2 thành phố trong ~1 giờ</span></div></div>
+    </div>
+    <div class="gallery">
+      <div class="gimg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/202308%20Hongya%20Cave%20at%20night%20from%20Qiansimen%20Bridge.jpg?width=1200" alt="Hồng Nhai Động về đêm" loading="lazy" onerror="this.parentNode.classList.add('fail');this.remove()"><span class="cap">Hồng Nhai Động về đêm, Trùng Khánh &middot; Ảnh: Wikimedia Commons</span></div>
+      <div class="gimg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chengdu%20Research%20Base%20of%20Giant%20Panda%20Breeding%2C%20201907%2C%2005.jpg?width=700" alt="Gấu trúc tại Panda Base Thành Đô" loading="lazy" onerror="this.parentNode.classList.add('fail');this.remove()"><span class="cap">Panda Base, Thành Đô &middot; Wikimedia Commons</span></div>
+      <div class="gimg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/A%20train%20of%20Chongqing%20Rail%20Transit%20Line%202%20coming%20through%20a%20residential%20building%20at%20Liziba%202251.jpg?width=700" alt="Tàu điện chui xuyên chung cư ở ga Liziba" loading="lazy" onerror="this.parentNode.classList.add('fail');this.remove()"><span class="cap">Ga Liziba, Trùng Khánh &middot; Wikimedia Commons</span></div>
     </div>
   </div>
 </header>
@@ -189,7 +211,7 @@ footer b{color:var(--ink)}
       <p>Thủ phủ Tứ Xuyên, nhịp sống thong thả, trà quán và ngõ cổ. Điểm nhấn là Trung tâm Gấu trúc lớn nhất thế giới, khu Taikoo Li kiến trúc mở bao quanh chùa cổ, và show Kinh kịch Tứ Xuyên với tuyệt kỹ "biến mặt".</p>
     </div>
     <div class="city cq">
-      <span class="tag"><i class="fa-solid fa-city"></i> Chặng 2 &middot; 2 đêm</span>
+      <span class="tag"><i class="fa-solid fa-city"></i> Chặng 2 &middot; 1 đêm</span>
       <h3>Trùng Khánh: thành phố núi 8D, đèn neon và lẩu bò</h3>
       <p>Xây trên núi bên ngã ba sông Dương Tử, hai điểm cách nhau 20 mét trên bản đồ có thể chênh nhau 15 tầng lầu. Tàu điện chui xuyên chung cư, cáp treo vượt sông, và Hồng Nhai Động rực sáng như phim Spirited Away.</p>
     </div>
@@ -198,34 +220,34 @@ footer b{color:var(--ink)}
 
 <!-- ================= 02 NGAN SACH ================= -->
 <section>
-  <div class="sec-head"><span class="num">02</span><h2>Ngân sách: khoảng 22-23 triệu/người</h2></div>
-  <p class="sec-lead">Vé máy bay 2 chiều thực tế rơi vào 8-10 triệu/người, chiếm hơn 40% tổng chi phí. Khách sạn giữ ở mức 1-1.5 triệu/đêm cho phòng đôi, chia đôi chỉ còn 500-750k/người/đêm, dồn phần tiết kiệm được vào ăn uống và trải nghiệm.</p>
+  <div class="sec-head"><span class="num">02</span><h2>Ngân sách: khoảng 20-21 triệu/người</h2></div>
+  <p class="sec-lead">Vé máy bay 2 chiều thực tế rơi vào 8-10 triệu/người, chiếm gần một nửa tổng chi phí. Khách sạn giữ ở mức 1-1.5 triệu/đêm cho phòng đôi, chia đôi chỉ còn 500-750k/người/đêm, dồn phần tiết kiệm được vào ăn uống và trải nghiệm.</p>
 
   <div class="bar-wrap">
-    <div style="width:41%;background:var(--cd)"></div>
-    <div style="width:11%;background:var(--cq)"></div>
-    <div style="width:23%;background:var(--gold)"></div>
+    <div style="width:44%;background:var(--cd)"></div>
+    <div style="width:9%;background:var(--cq)"></div>
+    <div style="width:20%;background:var(--gold)"></div>
     <div style="width:6%;background:var(--green)"></div>
-    <div style="width:9%;background:#9b6bb3"></div>
-    <div style="width:10%;background:#b0a89f"></div>
+    <div style="width:10%;background:#9b6bb3"></div>
+    <div style="width:11%;background:#b0a89f"></div>
   </div>
   <div class="legend">
-    <span><i class="fa-solid fa-circle" style="color:var(--cd)"></i>Vé máy bay 41%</span>
-    <span><i class="fa-solid fa-circle" style="color:var(--cq)"></i>Khách sạn 11%</span>
-    <span><i class="fa-solid fa-circle" style="color:var(--gold)"></i>Ăn uống 23%</span>
+    <span><i class="fa-solid fa-circle" style="color:var(--cd)"></i>Vé máy bay 44%</span>
+    <span><i class="fa-solid fa-circle" style="color:var(--cq)"></i>Khách sạn 9%</span>
+    <span><i class="fa-solid fa-circle" style="color:var(--gold)"></i>Ăn uống 20%</span>
     <span><i class="fa-solid fa-circle" style="color:var(--green)"></i>Đi lại nội địa 6%</span>
-    <span><i class="fa-solid fa-circle" style="color:#9b6bb3"></i>Vé tham quan 9%</span>
-    <span><i class="fa-solid fa-circle" style="color:#b0a89f"></i>Visa &amp; dự phòng 10%</span>
+    <span><i class="fa-solid fa-circle" style="color:#9b6bb3"></i>Vé tham quan 10%</span>
+    <span><i class="fa-solid fa-circle" style="color:#b0a89f"></i>Visa &amp; dự phòng 11%</span>
   </div>
 
   <div class="budget">
-    <div class="b-row"><div class="ico ico-red"><i class="fa-solid fa-plane-departure"></i></div><div><b>Vé máy bay khứ hồi (2 chiều khác sân bay)</b><small>SGN → Thành Đô (Sichuan Airlines) và Trùng Khánh → SGN (Air China), gồm 23kg hành lý</small></div><div class="b-amt">8.0 - 10.0 triệu<em>38%</em></div></div>
-    <div class="b-row"><div class="ico ico-blue"><i class="fa-solid fa-hotel"></i></div><div><b>Khách sạn, 4 đêm</b><small>Phòng đôi 1 - 1.5 triệu/đêm, chia đôi còn 500-750k/người/đêm. 2 đêm Chunxi Road + 2 đêm Jiefangbei</small></div><div class="b-amt">2.0 - 3.0 triệu<em>11%</em></div></div>
-    <div class="b-row"><div class="ico ico-gold"><i class="fa-solid fa-bowl-food"></i></div><div><b>Ăn uống 12-14 bữa</b><small>Nhà hàng di sản, lẩu Trùng Khánh nổi tiếng, quán có tiêu chuẩn vệ sinh rõ ràng</small></div><div class="b-amt">4.5 - 5.5 triệu<em>23%</em></div></div>
+    <div class="b-row"><div class="ico ico-red"><i class="fa-solid fa-plane-departure"></i></div><div><b>Vé máy bay khứ hồi (2 chiều khác sân bay)</b><small>SGN → Thành Đô (Sichuan Airlines) và Trùng Khánh → SGN (Air China), gồm 23kg hành lý</small></div><div class="b-amt">8.0 - 10.0 triệu<em>44%</em></div></div>
+    <div class="b-row"><div class="ico ico-blue"><i class="fa-solid fa-hotel"></i></div><div><b>Khách sạn, 3 đêm</b><small>Phòng đôi 1 - 1.5 triệu/đêm, chia đôi còn 500-750k/người/đêm. 2 đêm Chunxi Road + 1 đêm Jiefangbei</small></div><div class="b-amt">1.5 - 2.3 triệu<em>9%</em></div></div>
+    <div class="b-row"><div class="ico ico-gold"><i class="fa-solid fa-bowl-food"></i></div><div><b>Ăn uống 9-11 bữa</b><small>Nhà hàng di sản, lẩu Trùng Khánh nổi tiếng, quán có tiêu chuẩn vệ sinh rõ ràng</small></div><div class="b-amt">3.5 - 4.5 triệu<em>20%</em></div></div>
     <div class="b-row"><div class="ico ico-green"><i class="fa-solid fa-train-subway"></i></div><div><b>Đi lại nội địa</b><small>Tàu cao tốc hạng nhất, metro hằng ngày, cáp treo vượt sông, vài cuốc Didi</small></div><div class="b-amt">1.2 - 1.5 triệu<em>6%</em></div></div>
-    <div class="b-row"><div class="ico" style="background:#f3ecf7;color:#9b6bb3"><i class="fa-solid fa-ticket"></i></div><div><b>Vé tham quan &amp; show</b><small>Panda Base, ghế VIP Kinh kịch Tứ Xuyên, các điểm di tích</small></div><div class="b-amt">1.8 - 2.2 triệu<em>9%</em></div></div>
-    <div class="b-row"><div class="ico" style="background:#f0eeeb;color:#8a8178"><i class="fa-solid fa-file-shield"></i></div><div><b>Visa, eSIM, bảo hiểm, dự phòng</b><small>Visa du lịch L nhập cảnh 1 lần, eSIM có VPN, quỹ phát sinh</small></div><div class="b-amt">2.0 - 2.4 triệu<em>10%</em></div></div>
-    <div class="b-row b-total"><div class="ico ico-gold"><i class="fa-solid fa-coins"></i></div><div><b>Tổng cộng mỗi người</b><small>Nên chuẩn bị ngân sách khoảng 22-23 triệu/người cho thoải mái</small></div><div class="b-amt">19.5 - 24.6 triệu<em>100%</em></div></div>
+    <div class="b-row"><div class="ico" style="background:#f3ecf7;color:#9b6bb3"><i class="fa-solid fa-ticket"></i></div><div><b>Vé tham quan &amp; show</b><small>Panda Base, ghế VIP Kinh kịch Tứ Xuyên, cáp treo, các điểm di tích</small></div><div class="b-amt">1.8 - 2.2 triệu<em>10%</em></div></div>
+    <div class="b-row"><div class="ico" style="background:#f0eeeb;color:#8a8178"><i class="fa-solid fa-file-shield"></i></div><div><b>Visa, eSIM, bảo hiểm, dự phòng</b><small>Visa du lịch L nhập cảnh 1 lần, eSIM có VPN, quỹ phát sinh</small></div><div class="b-amt">2.0 - 2.4 triệu<em>11%</em></div></div>
+    <div class="b-row b-total"><div class="ico ico-gold"><i class="fa-solid fa-coins"></i></div><div><b>Tổng cộng mỗi người</b><small>Nên chuẩn bị ngân sách khoảng 20-21 triệu/người cho thoải mái</small></div><div class="b-amt">18.0 - 22.9 triệu<em>100%</em></div></div>
   </div>
 </section>
 
@@ -236,7 +258,7 @@ footer b{color:var(--ink)}
 
   <div class="grid2" style="margin-bottom:18px">
     <div class="flight">
-      <span class="tag" style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;text-transform:uppercase;padding:5px 12px;border-radius:99px;background:var(--cd-soft);color:var(--cd)"><i class="fa-solid fa-plane-arrival"></i> Chiều đi &middot; 28/08</span>
+      <span class="tag" style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;text-transform:uppercase;padding:5px 12px;border-radius:99px;background:var(--cd-soft);color:var(--cd)"><i class="fa-solid fa-plane-arrival"></i> Chiều đi &middot; 29/08</span>
       <div class="f-route">
         <div class="f-pt"><b>SGN</b><span>07:50</span></div>
         <div class="f-line"><i class="fa-solid fa-plane"></i></div>
@@ -263,7 +285,7 @@ footer b{color:var(--ink)}
         <span class="chip">Bay <b>3h40</b></span>
         <span class="chip">~4-5 triệu VNĐ</span>
       </div>
-      <p style="margin-top:12px;font-size:13.5px;color:var(--muted)">Bay tối muộn nên ngày cuối vẫn chơi được trọn vẹn: sáng mua quà, trưa ăn cá nướng, chiều mới ra sân bay.</p>
+      <p style="margin-top:12px;font-size:13.5px;color:var(--muted)">Bay tối muộn nên ngày cuối vẫn chơi được gần trọn: sáng đi cáp treo, trưa ăn ngon, chiều mới ra sân bay.</p>
     </div>
   </div>
 
@@ -340,7 +362,7 @@ footer b{color:var(--ink)}
       <p><i class="fa-solid fa-bed" style="color:var(--cd);margin-right:6px"></i><b style="color:var(--ink)">Gợi ý:</b> Tìm khách sạn quanh trục Chunxi Road tầm 1-1.5 triệu/đêm phòng đôi (như Echeng Hotel, SFEEL Designer Hotel hoặc tương đương), ưu tiên điểm sạch sẽ trên 8.5.</p>
     </div>
     <div class="city cq">
-      <span class="tag"><i class="fa-solid fa-location-dot"></i> Trùng Khánh &middot; 2 đêm</span>
+      <span class="tag"><i class="fa-solid fa-location-dot"></i> Trùng Khánh &middot; 1 đêm</span>
       <h3>Khu Jiefangbei (Bia Giải Phóng)</h3>
       <p style="margin-bottom:12px">Ở Trùng Khánh chọn sai khu là kéo vali leo trăm bậc thang đá. Jiefangbei nằm trên mảng đất phẳng hiếm hoi của thành phố, đi bộ được tới Hồng Nhai Động, cáp treo vượt sông và các tiệm lẩu di sản. Khu Guanyinqiao tuy sầm uất nhưng xa cụm điểm chơi chính, không nên chọn cho lần đầu.</p>
       <p><i class="fa-solid fa-bed" style="color:var(--cq);margin-right:6px"></i><b style="color:var(--ink)">Gợi ý:</b> Khu Jiefangbei có nhiều lựa chọn tốt trong tầm 1-1.5 triệu/đêm phòng đôi (C Plaza Hotel, KK Fashion Hotel hoặc tương đương), ưu tiên phòng cách âm tốt để hồi sức sau ngày leo dốc.</p>
@@ -354,7 +376,7 @@ footer b{color:var(--ink)}
   <p class="sec-lead">"La" là cay nóng của ớt. "Ma" là cảm giác tê rần nơi đầu lưỡi do hạt hoa tiêu Tứ Xuyên tạo ra, tê thật sự chứ không phải cay. Thành Đô nấu tinh tế, nhiều tầng vị. Trùng Khánh nấu dữ dội, lẩu 100% mỡ bò, cay gấp bội. Cùng gốc nhưng hai cá tính hoàn toàn khác nhau.</p>
   <div class="food">
     <div class="dish">
-      <div class="ph" style="background:linear-gradient(135deg,#d2372f,#e8663a)"><i class="fa-solid fa-bowl-rice"></i></div>
+      <div class="ph" style="background:linear-gradient(135deg,#d2372f,#e8663a)"><i class="fa-solid fa-bowl-rice"></i><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mapo%20tofu.JPG?width=600" alt="Đậu phụ Mapo" loading="lazy" onerror="this.remove()"><span class="cap">Ảnh: Wikimedia Commons</span></div>
       <div class="body">
         <h4>Đậu phụ Mapo nguyên bản</h4>
         <p>Đậu non ninh trong thố đá đen với thịt bò băm, dầu ớt và tương đậu Pixian, linh hồn của ẩm thực Tứ Xuyên. Ăn kèm cơm trắng.</p>
@@ -381,30 +403,30 @@ footer b{color:var(--ink)}
       </div>
     </div>
     <div class="dish">
-      <div class="ph" style="background:linear-gradient(135deg,#2f5d8a,#5a89b5)"><i class="fa-solid fa-mountain"></i></div>
-      <div class="body">
-        <h4>Lẩu trên núi 888 bàn</h4>
-        <p>Pipa Garden phủ kín một sườn núi Nanshan, giữ kỷ lục Guinness nhà hàng lẩu lớn nhất thế giới. Ăn lẩu nóng giữa sương núi se lạnh, nhìn xuống thung lũng đèn thành phố.</p>
-        <div class="where"><i class="fa-solid fa-location-dot"></i>Núi Nanshan, đi taxi lên, dành cho đêm cuối</div>
-        <div class="spice"><i class="fa-solid fa-pepper-hot"></i><i class="fa-solid fa-pepper-hot"></i><i class="fa-solid fa-pepper-hot"></i> Trải nghiệm thị giác không đâu có</div>
-      </div>
-    </div>
-    <div class="dish">
       <div class="ph" style="background:linear-gradient(135deg,#e8663a,#f0954f)"><i class="fa-solid fa-drumstick-bite"></i></div>
       <div class="body">
         <h4>Gà xào cay La Zi Ji</h4>
         <p>Trò chơi trốn tìm của Trùng Khánh: gà chiên giòn giấu dưới cả mâm ớt khô, gảy từng lớp ớt để tìm miếng gà đượm hoa tiêu.</p>
-        <div class="where"><i class="fa-solid fa-location-dot"></i>Bữa trưa ngày 4 tại Trùng Khánh</div>
+        <div class="where"><i class="fa-solid fa-location-dot"></i>Bữa trưa ngày cuối tại Trùng Khánh</div>
         <div class="spice"><i class="fa-solid fa-pepper-hot"></i><i class="fa-solid fa-pepper-hot"></i> Cay thơm, vui miệng</div>
       </div>
     </div>
     <div class="dish">
-      <div class="ph" style="background:linear-gradient(135deg,#3d7a52,#6aa87f)"><i class="fa-solid fa-fish"></i></div>
+      <div class="ph" style="background:linear-gradient(135deg,#d2372f,#a02820)"><i class="fa-solid fa-bowl-food"></i></div>
       <div class="body">
-        <h4>Cá nướng Wanzhou</h4>
-        <p>Cá nguyên con nướng than da giòn, đặt lên khay gang với củ sen, măng, khoai tây và đậu phụ. Cay vừa, ít mỡ, lý tưởng cho bữa cuối trước khi bay.</p>
-        <div class="where"><i class="fa-solid fa-location-dot"></i>Bữa trưa ngày 5, nhẹ bụng trước chuyến bay</div>
-        <div class="spice"><i class="fa-solid fa-pepper-hot"></i> Cay dịu, đưa cơm</div>
+        <h4>Mì khoai lang chua cay Suan La Fen</h4>
+        <p>Sợi mì dai bóng ngập trong nước dùng đặc sánh vị giấm chua và sa tế, rắc đậu phộng rang. Món đường phố kinh điển của dân Trùng Khánh, hợp làm bữa trưa nhanh.</p>
+        <div class="where"><i class="fa-solid fa-location-dot"></i>Trưa ngày 3, ngay khi vừa đến Trùng Khánh</div>
+        <div class="spice"><i class="fa-solid fa-pepper-hot"></i><i class="fa-solid fa-pepper-hot"></i> Chua cay đậm đà</div>
+      </div>
+    </div>
+    <div class="dish">
+      <div class="ph" style="background:linear-gradient(135deg,#2f5d8a,#5a89b5)"><i class="fa-solid fa-mountain"></i></div>
+      <div class="body">
+        <h4>Lẩu trên núi 888 bàn (nếu dư thời gian)</h4>
+        <p>Pipa Garden phủ kín một sườn núi Nanshan, giữ kỷ lục Guinness nhà hàng lẩu lớn nhất thế giới. Với lịch 4 ngày thì hơi gấp, nhưng nếu muốn đổi gió cho bữa tối duy nhất ở Trùng Khánh thì đây là phương án thay thế Zhou Shixiong.</p>
+        <div class="where"><i class="fa-solid fa-location-dot"></i>Núi Nanshan, taxi lên ~30 phút mỗi chiều</div>
+        <div class="spice"><i class="fa-solid fa-pepper-hot"></i><i class="fa-solid fa-pepper-hot"></i><i class="fa-solid fa-pepper-hot"></i> Trải nghiệm thị giác không đâu có</div>
       </div>
     </div>
   </div>
@@ -412,12 +434,13 @@ footer b{color:var(--ink)}
 
 <!-- ================= 07 LICH TRINH ================= -->
 <section>
-  <div class="sec-head"><span class="num">07</span><h2>Lịch trình chi tiết 5 ngày</h2></div>
-  <p class="sec-lead">Nhịp độ được cân để không kiệt sức: mỗi ngày một điểm nhấn lớn, xen kẽ ăn ngon và đi dạo nhẹ.</p>
+  <div class="sec-head"><span class="num">07</span><h2>Lịch trình chi tiết 4 ngày</h2></div>
+  <p class="sec-lead">2 ngày trọn cho Thành Đô (gấu trúc và Kinh kịch là hai điểm nhấn không thể cắt), 1.5 ngày cho Trùng Khánh với nhịp gọn nhưng đủ các trải nghiệm đặc trưng nhất.</p>
 
   <!-- DAY 1 -->
   <div class="day cd">
-    <div class="day-head"><span class="dnum">NGÀY 1</span><h3><i class="fa-solid fa-plane-arrival" style="color:var(--cd);margin-right:8px"></i>Chạm đất Thành Đô</h3><span class="date">Thứ Sáu, 28/08</span></div>
+    <div class="day-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Details%20of%20Daci%20Temple%20%26%20Tai%20Koo%20Li%20Chengdu%2012%2013%2045%20426000.jpeg?width=1200" alt="Chùa Đại Từ giữa khu Taikoo Li, Thành Đô" loading="lazy" onerror="this.parentNode.classList.add('fail');this.remove()"><span class="cap">Chùa Đại Từ nằm giữa khu Taikoo Li hiện đại, Thành Đô &middot; Ảnh: Wikimedia Commons</span></div>
+    <div class="day-head"><span class="dnum">NGÀY 1</span><h3><i class="fa-solid fa-plane-arrival" style="color:var(--cd);margin-right:8px"></i>Chạm đất Thành Đô</h3><span class="date">Thứ Bảy, 29/08</span></div>
     <div class="tl">
       <div class="tl-item"><span class="time">05:00</span><span class="dot"></span><div><b>Có mặt tại Tân Sơn Nhất</b><p>Ga đi quốc tế, làm thủ tục cho chuyến 3U3904 cất cánh 07:50.</p></div></div>
       <div class="tl-item"><span class="time">12:25</span><span class="dot"></span><div><b>Hạ cánh sân bay Thiên Phủ (TFU)</b><p>Nhập cảnh, lấy hành lý, đi Metro Line 18 tốc hành về trung tâm, đổi tàu về khu Chunxi Road. Nhận phòng, nghỉ nhẹ.</p></div></div>
@@ -429,9 +452,10 @@ footer b{color:var(--ink)}
 
   <!-- DAY 2 -->
   <div class="day cd">
-    <div class="day-head"><span class="dnum">NGÀY 2</span><h3><i class="fa-solid fa-paw" style="color:var(--cd);margin-right:8px"></i>Gấu trúc &amp; Kinh kịch Tứ Xuyên</h3><span class="date">Thứ Bảy, 29/08</span></div>
+    <div class="day-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chengdu%20Research%20Base%20of%20Giant%20Panda%20Breeding%2C%20201907%2C%2005.jpg?width=1200" alt="Gấu trúc tại Panda Base Thành Đô" loading="lazy" onerror="this.parentNode.classList.add('fail');this.remove()"><span class="cap">Trung tâm Nghiên cứu Gấu trúc Thành Đô &middot; Ảnh: Wikimedia Commons</span></div>
+    <div class="day-head"><span class="dnum">NGÀY 2</span><h3><i class="fa-solid fa-paw" style="color:var(--cd);margin-right:8px"></i>Gấu trúc &amp; Kinh kịch Tứ Xuyên</h3><span class="date">Chủ Nhật, 30/08</span></div>
     <div class="tl">
-      <div class="tl-item"><span class="time">06:30</span><span class="dot"></span><div><b>Dậy sớm, xuất phát đi Panda Base</b><p>Phải đi sớm vì lý do sinh học: gấu trúc chỉ hoạt bát, ăn tre và chơi đùa lúc trời còn mát. Đến trưa là tụi nó lăn ra ngủ hết.</p><span class="tip"><i class="fa-solid fa-lightbulb"></i>Cố đến trước 8:00 sáng, vừa né đám đông vừa xem được gấu trúc lúc "onl" nhất.</span></div></div>
+      <div class="tl-item"><span class="time">06:30</span><span class="dot"></span><div><b>Dậy sớm, xuất phát đi Panda Base</b><p>Phải đi sớm vì lý do sinh học: gấu trúc chỉ hoạt bát, ăn tre và chơi đùa lúc trời còn mát. Đến trưa là tụi nó lăn ra ngủ hết.</p><span class="tip"><i class="fa-solid fa-lightbulb"></i>Cố đến trước 8:00 sáng, vừa né đám đông (Chủ Nhật sẽ rất đông) vừa xem được gấu trúc lúc "onl" nhất.</span></div></div>
       <div class="tl-item"><span class="time">08:00</span><span class="dot"></span><div><b>Trung tâm Nghiên cứu Gấu trúc Thành Đô</b><p>Khu bảo tồn rộng gần 8 km2 trên đồi trúc, lớn nhất thế giới. Xem đủ từ gấu trưởng thành lười biếng gặm măng tới khu lồng ấp gấu sơ sinh hồng hào.</p></div></div>
       <div class="tl-item"><span class="time">12:30</span><span class="dot"></span><div><b>Trưa: sủi cảo Zhong &amp; hoành thánh Long Chao Shou</b><p>Viên bột mỏng dai ngập trong sốt đỏ vừa cay vừa có hậu ngọt, một triết lý gia vị khác hẳn lẩu.</p></div></div>
       <div class="tl-item"><span class="time">14:30</span><span class="dot"></span><div><b>Ngõ Rộng Ngõ Hẹp (Kuanzhai Alley) + Miếu Vũ Hầu</b><p>Quần thể ngõ cổ thời nhà Thanh, background chụp ảnh đẹp nhất Thành Đô. Xem nghệ nhân rót trà bằng ấm đồng vòi dài cả mét, gan thì thử luôn dịch vụ ngoáy tai đường phố. Gần đó là Miếu Vũ Hầu thờ Gia Cát Lượng và các anh hùng Tam Quốc.</p></div></div>
@@ -441,14 +465,15 @@ footer b{color:var(--ink)}
   </div>
 
   <!-- DAY 3 -->
-  <div class="day mix">
-    <div class="day-head"><span class="dnum">NGÀY 3</span><h3><i class="fa-solid fa-train" style="color:var(--gold);margin-right:8px"></i>Chuyển thành phố: vào "thế giới 8D"</h3><span class="date">Chủ Nhật, 30/08</span></div>
+  <div class="day cq">
+    <div class="day-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/202308%20Hongya%20Cave%20at%20night%20from%20Qiansimen%20Bridge.jpg?width=1200" alt="Hồng Nhai Động về đêm nhìn từ cầu Qiansimen" loading="lazy" onerror="this.parentNode.classList.add('fail');this.remove()"><span class="cap">Hồng Nhai Động rực sáng về đêm, nhìn từ cầu Qiansimen &middot; Ảnh: Wikimedia Commons</span></div>
+    <div class="day-head"><span class="dnum">NGÀY 3</span><h3><i class="fa-solid fa-train" style="color:var(--cq);margin-right:8px"></i>Sang Trùng Khánh: tàu xuyên nhà, phố cổ &amp; đêm Hồng Nhai Động</h3><span class="date">Thứ Hai, 31/08</span></div>
     <div class="tl">
       <div class="tl-item"><span class="time">07:30</span><span class="dot"></span><div><b>Trả phòng, ra ga Chengdu East</b></div></div>
-      <div class="tl-item"><span class="time">08:51</span><span class="dot"></span><div><b>Tàu cao tốc sang Trùng Khánh</b><p>Tàu êm đến mức đồng xu dựng đứng trên bậu cửa không đổ. Khoảng 1 giờ 40 phút sau đã ở Trùng Khánh. Về Jiefangbei gửi hành lý.</p></div></div>
+      <div class="tl-item"><span class="time">08:51</span><span class="dot"></span><div><b>Tàu cao tốc sang Trùng Khánh</b><p>Tàu êm đến mức đồng xu dựng đứng trên bậu cửa không đổ. Khoảng 1 giờ 40 phút sau đã ở Trùng Khánh. Về Jiefangbei gửi hành lý, nhận phòng sớm nếu được.</p></div></div>
       <div class="tl-item"><span class="time">11:30</span><span class="dot"></span><div><b>Trưa: mì khoai lang chua cay Suan La Fen</b><p>Sợi mì dai bóng, nước dùng đen sánh vị giấm chua và sa tế, rắc đậu phộng rang. Món đường phố kinh điển của dân Trùng Khánh.</p></div></div>
       <div class="tl-item"><span class="time">13:00</span><span class="dot"></span><div><b>Ga Liziba: tàu điện chui xuyên chung cư</b><p>Thiếu đất phẳng, kỹ sư ở đây cho đường ray chạy xuyên qua tầng 6-8 của một tòa chung cư 19 tầng. Đứng từ xa nhìn đoàn tàu như bị "nuốt" vào bụng tòa nhà, cảnh chỉ Trùng Khánh mới có.</p></div></div>
-      <div class="tl-item"><span class="time">15:30</span><span class="dot"></span><div><b>Phố cổ Từ Khí Khẩu (Ciqikou)</b><p>Thương cảng từ thời nhà Tống bám theo sườn đồi bên sông Gia Lăng: bậc thang đá rêu phong, xưởng gia vị sặc sỡ, tiếng chày gỗ quết kẹo mạch nha vang khắp hẻm.</p></div></div>
+      <div class="tl-item"><span class="time">15:00</span><span class="dot"></span><div><b>Phố cổ Từ Khí Khẩu (Ciqikou)</b><p>Thương cảng từ thời nhà Tống bám theo sườn đồi bên sông Gia Lăng: bậc thang đá rêu phong, xưởng gia vị sặc sỡ, tiếng chày gỗ quết kẹo mạch nha vang khắp hẻm. Tranh thủ mua luôn quà tại đây: kẹo mạch nha, hoa tiêu, gói cốt lẩu.</p></div></div>
       <div class="tl-item"><span class="time">18:30</span><span class="dot"></span><div><b>Thử thách lẩu Trùng Khánh tại Zhou Shixiong</b><p>Lò lẩu 9 ô mỡ bò sôi sùng sục. Gọi cật heo thái mỏng, dạ dày bò, ruột ngỗng.</p><span class="tip"><i class="fa-solid fa-shield-halved"></i>Quy tắc sinh tồn: pha bát chấm ngập dầu mè + tỏi băm. Lớp dầu mè áo lên miếng thịt giúp hạ nhiệt và đỡ rát trước khi vào miệng.</span></div></div>
       <div class="tl-item"><span class="time">20:30</span><span class="dot"></span><div><b>Hồng Nhai Động (Hongya Cave) về đêm</b><p>Quần thể nhà sàn 11 tầng bám vách núi, rực sáng đèn vàng neon, đúng chất khung cảnh thế giới linh hồn trong Spirited Away. Đi bộ tiêu cơm dọc bờ sông là vừa đẹp.</p><span class="tip"><i class="fa-solid fa-users"></i>Tránh khung 19:00-20:00 vì đông nghẹt. Sau 21:00 vắng hơn hẳn mà đèn vẫn sáng.</span></div></div>
     </div>
@@ -456,23 +481,13 @@ footer b{color:var(--ink)}
 
   <!-- DAY 4 -->
   <div class="day cq">
-    <div class="day-head"><span class="dnum">NGÀY 4</span><h3><i class="fa-solid fa-cable-car" style="color:var(--cq);margin-right:8px"></i>Cáp treo, nghệ thuật &amp; đại tiệc trên núi</h3><span class="date">Thứ Hai, 31/08</span></div>
+    <div class="day-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chongqing%20Changjiang%20Cableway.jpg?width=1200" alt="Cáp treo vượt sông Dương Tử, Trùng Khánh" loading="lazy" onerror="this.parentNode.classList.add('fail');this.remove()"><span class="cap">Cáp treo vượt sông Dương Tử giữa rừng cao ốc Trùng Khánh &middot; Ảnh: Wikimedia Commons</span></div>
+    <div class="day-head"><span class="dnum">NGÀY 4</span><h3><i class="fa-solid fa-cable-car" style="color:var(--cq);margin-right:8px"></i>Cáp treo vượt sông &amp; bay về</h3><span class="date">Thứ Ba, 01/09</span></div>
     <div class="tl">
-      <div class="tl-item"><span class="time">09:00</span><span class="dot"></span><div><b>Cáp treo vượt sông Dương Tử</b><p>Được ví như "xe buýt bay": cabin lướt qua dòng sông đỏ ngầu cuồn cuộn, hai bên bờ là rừng cao ốc san sát. Góc nhìn toàn cảnh đắt giá nhất về Trùng Khánh.</p></div></div>
-      <div class="tl-item"><span class="time">11:00</span><span class="dot"></span><div><b>Khu nghệ thuật Testbed 2 (E'ling)</b><p>Nhà máy in tiền bỏ hoang trên điểm cao nhất bán đảo, nay thành art district: tường gạch bong tróc, máy móc rỉ sét xen giữa các quán cà phê tối giản. Thiên đường ảnh phong cách industrial.</p></div></div>
-      <div class="tl-item"><span class="time">13:30</span><span class="dot"></span><div><b>Trưa: gà xào cay La Zi Ji</b><p>Gảy từng lớp ớt khô để "săn" miếng gà chiên giòn bên dưới, vừa ăn vừa vui.</p></div></div>
-      <div class="tl-item"><span class="time">15:30</span><span class="dot"></span><div><b>Quảng trường Kuixinglou: bãi xe lơ lửng tầng 22</b><p>Bước ra từ một bãi đỗ xe tưởng là tầng trệt, tới lan can mới ngã ngửa: bên dưới là con đường xe chạy sâu hun hút, bãi xe này thực chất đang nằm ở độ cao tầng 22. Trải nghiệm bẻ cong nhận thức không gian đúng nghĩa.</p></div></div>
-      <div class="tl-item"><span class="time">18:00</span><span class="dot"></span><div><b>Đêm cuối: lẩu Pipa Garden trên núi Nanshan</b><p>Taxi ngoằn ngoèo lên núi, bước vào nhà hàng lẩu 888 bàn giữ kỷ lục Guinness. Hàng vạn đèn lồng đỏ giăng khắp sườn đồi, ăn lẩu nóng trong sương núi se lạnh, nhìn xuống thung lũng lấp lánh đèn thành phố. Cái kết tráng lệ nhất cho đêm cuối ở Trung Quốc.</p></div></div>
-    </div>
-  </div>
-
-  <!-- DAY 5 -->
-  <div class="day cq">
-    <div class="day-head"><span class="dnum">NGÀY 5</span><h3><i class="fa-solid fa-gifts" style="color:var(--cq);margin-right:8px"></i>Mua quà &amp; bay về</h3><span class="date">Thứ Ba, 01/09</span></div>
-    <div class="tl">
-      <div class="tl-item"><span class="time">09:30</span><span class="dot"></span><div><b>Sáng thong thả ở quảng trường Jiefangbei</b><p>Mua quà mang về: gói cốt lẩu mỡ bò hút chân không, hoa tiêu Tứ Xuyên xanh đỏ, kẹo mạch nha Từ Khí Khẩu.</p></div></div>
-      <div class="tl-item"><span class="time">12:30</span><span class="dot"></span><div><b>Trưa: cá nướng Wanzhou</b><p>Cố tình không ăn lẩu cay trước chuyến bay để dạ dày yên ổn. Cá nướng than da giòn trên khay gang củ sen, măng, đậu phụ, cay vừa và đưa cơm.</p></div></div>
-      <div class="tl-item"><span class="time">14:30</span><span class="dot"></span><div><b>Trả phòng, ra sân bay CKG</b><p>Metro tuyến 10 chạy thẳng ra sân bay Giang Bắc, khoảng 45-50 phút. Đến Terminal 3 làm thủ tục, hoàn thuế mua sắm nếu có.</p></div></div>
+      <div class="tl-item"><span class="time">08:30</span><span class="dot"></span><div><b>Cáp treo vượt sông Dương Tử</b><p>Được ví như "xe buýt bay": cabin lướt qua dòng sông đỏ ngầu cuồn cuộn, hai bên bờ là rừng cao ốc san sát. Góc nhìn toàn cảnh đắt giá nhất về Trùng Khánh. Ga đi ngay gần Jiefangbei, đi bộ được từ khách sạn.</p><span class="tip"><i class="fa-solid fa-clock"></i>Đi ngay khi mở cửa 8:00 để né hàng dài. Mua vé khứ hồi luôn cho tiện quay lại.</span></div></div>
+      <div class="tl-item"><span class="time">10:30</span><span class="dot"></span><div><b>Dạo quảng trường Jiefangbei, mua nốt quà</b><p>Chiếc đồng hồ khổng lồ ở trung tâm là đài tưởng niệm lịch sử, xung quanh là các khu thương mại. Bổ sung quà mang về: gói cốt lẩu mỡ bò hút chân không, hoa tiêu Tứ Xuyên xanh đỏ.</p></div></div>
+      <div class="tl-item"><span class="time">12:00</span><span class="dot"></span><div><b>Trưa: gà xào cay La Zi Ji</b><p>Gảy từng lớp ớt khô để "săn" miếng gà chiên giòn bên dưới, vừa ăn vừa vui. Bữa chia tay đúng chất Trùng Khánh nhưng không nặng bụng như lẩu, an toàn trước chuyến bay.</p></div></div>
+      <div class="tl-item"><span class="time">14:00</span><span class="dot"></span><div><b>Trả phòng, ra sân bay CKG</b><p>Metro tuyến 10 chạy thẳng ra sân bay Giang Bắc, khoảng 45-50 phút. Đến Terminal 3 làm thủ tục, hoàn thuế mua sắm nếu có.</p></div></div>
       <div class="tl-item"><span class="time">18:40</span><span class="dot"></span><div><b>Chuyến CA407 cất cánh</b><p>Hạ cánh Tân Sơn Nhất lúc 21:20, khép lại trọn vẹn vòng lặp Thành Đô - Trùng Khánh.</p></div></div>
     </div>
   </div>
@@ -505,10 +520,10 @@ footer b{color:var(--ink)}
     <div class="card warn">
       <div class="ci"><i class="fa-solid fa-users"></i></div>
       <h3>Né đám đông mùa cao điểm</h3>
-      <p>Cuối tháng 8 trúng những tuần nghỉ hè cuối của học sinh sinh viên Trung Quốc, các điểm hot đông nghẹt.</p>
+      <p>Cuối tháng 8 trúng những tuần nghỉ hè cuối của học sinh sinh viên Trung Quốc, lại rơi vào cuối tuần, các điểm hot đông nghẹt.</p>
       <ul>
         <li>Chiến thuật duy nhất: <b>đi lệch pha</b>, đến điểm lớn trước 8:00 sáng hoặc sau 21:00 tối</li>
-        <li>Panda Base: bắt buộc đi ngay giờ mở cửa</li>
+        <li>Panda Base: bắt buộc đi ngay giờ mở cửa, nhất là vì rơi vào Chủ Nhật</li>
         <li>Hồng Nhai Động: tuyệt đối tránh khung 19:00-20:00</li>
       </ul>
     </div>
@@ -529,8 +544,8 @@ footer b{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <p><b>Thành Đô - Trùng Khánh &middot; 28/08 - 01/09/2026</b></p>
-    <p style="margin-top:6px">Kế hoạch cho 2 người, ngân sách khoảng 22-23 triệu/người. Giá vé và giờ bay mang tính tham khảo tại thời điểm lập kế hoạch, nên kiểm tra lại trước khi đặt.</p>
+    <p><b>Thành Đô - Trùng Khánh &middot; 29/08 - 01/09/2026</b></p>
+    <p style="margin-top:6px">Kế hoạch cho 2 người, ngân sách khoảng 20-21 triệu/người. Giá vé và giờ bay mang tính tham khảo tại thời điểm lập kế hoạch, nên kiểm tra lại trước khi đặt. Hình ảnh: Wikimedia Commons (CC BY / CC BY-SA).</p>
   </div>
 </footer>
 
